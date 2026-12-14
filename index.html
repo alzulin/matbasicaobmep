@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avaliação - Matemática</title>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", Arial, sans-serif; background: #e8e8e8; color: #222; padding: 15px; line-height: 1.7; }
+    .prova { max-width: 800px; margin: 0 auto; background: #fff; padding: 30px 25px; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+    .cabecalho { text-align: center; border-bottom: 3px solid #2c3e50; padding-bottom: 20px; margin-bottom: 20px; }
+    .cabecalho .escola { font-size: 22px; font-weight: bold; color: #2c3e50; text-transform: uppercase; }
+    .cabecalho .subtitulo { font-size: 14px; color: #555; margin-top: 3px; }
+    .cabecalho .titulo-prova { font-size: 26px; font-weight: bold; margin-top: 15px; color: #c0392b; text-transform: uppercase; letter-spacing: 2px; }
+    .info { display: flex; flex-wrap: wrap; gap: 5px 30px; margin-bottom: 20px; font-size: 15px; padding: 15px; background: #f7f9fc; border-left: 4px solid #2c3e50; border-radius: 4px; }
+    .info span { white-space: nowrap; }
+    .info strong { color: #2c3e50; }
+    .instrucoes { margin-bottom: 25px; padding: 15px 20px; background: #fff8e1; border: 1px solid #f0d87a; border-radius: 6px; }
+    .instrucoes h2 { font-size: 17px; margin-bottom: 8px; color: #856404; }
+    .instrucoes ul { padding-left: 20px; font-size: 14px; color: #6b5300; }
+    .instrucoes li { margin-bottom: 4px; }
+    .secao-titulo { font-size: 20px; font-weight: bold; color: #2c3e50; border-bottom: 2px solid #2c3e50; padding-bottom: 5px; margin-bottom: 20px; }
+    .questao { margin-bottom: 25px; padding: 15px 18px; background: #fdfdfd; border: 1px solid #e0e0e0; border-left: 5px solid #3498db; border-radius: 6px; }
+    .questao.dissertativa { border-left-color: #27ae60; }
+    .questao .enunciado { font-size: 16px; font-weight: bold; margin-bottom: 12px; color: #333; }
+    .questao .valor { font-size: 13px; font-weight: normal; color: #888; }
+    .alternativas { list-style: none; padding: 0; }
+    .alternativas li { padding: 8px 12px; margin-bottom: 5px; background: #f5f7fa; border-radius: 4px; font-size: 15px; transition: background 0.2s; }
+    .alternativas li:hover { background: #e8edf3; }
+    .alternativas li strong { color: #2c3e50; margin-right: 6px; }
+    .tipo-questao { display: inline-block; font-size: 11px; font-weight: bold; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; margin-bottom: 8px; }
+    .tipo-objetiva { background: #d6eaf8; color: #2471a3; }
+    .tipo-dissertativa { background: #d5f5e3; color: #1e8449; }
+    .nota-dissertativa { font-size: 14px; color: #777; font-style: italic; margin-top: 5px; }
+    .rodape { text-align: center; margin-top: 30px; padding-top: 15px; border-top: 2px solid #e0e0e0; font-size: 14px; color: #999; }
+    @media (max-width: 600px) {
+      body { padding: 8px; }
+      .prova { padding: 18px 14px; }
+      .cabecalho .escola { font-size: 18px; }
+      .cabecalho .titulo-prova { font-size: 20px; }
+      .info { flex-direction: column; gap: 3px; }
+      .questao { padding: 12px 14px; }
+      .alternativas li { padding: 7px 10px; font-size: 14px; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .prova { box-shadow: none; border-radius: 0; max-width: 100%; }
+      .alternativas li:hover { background: #f5f7fa; }
+    }
+  </style>
+</head>
+<body>
+  <div class="prova">
+    <div class="cabecalho">
+      <div class="escola">CEEP - Centro Estadual de Educação Profissional</div>
+      <div class="subtitulo">"Educando para o futuro"</div>
+      <div class="titulo-prova">Avaliação de Matemática</div>
+    </div>
+
+    <div class="info">
+      <span><strong>Professor(a):</strong> Zulin</span>
+      <span><strong>Turma:</strong> Ensino Médio</span>
+      <span><strong>Data:</strong> 14/12/2026</span>
+      <span><strong>Valor:</strong> Sem nota</span>
+    </div>
+
+    <div class="instrucoes">
+      <h2>📋 Instruções</h2>
+      <ul>
+        <li>Leia atentamente cada questão antes de responder.</li>
+        <li>Responda todas as questões no <strong>caderno</strong>.</li>
+        <li>Nas questões objetivas, escreva apenas a <strong>letra</strong> da alternativa correta.</li>
+        <li>Nas questões dissertativas, apresente o <strong>desenvolvimento/cálculo</strong>.</li>
+        <li>Respostas sem desenvolvimento não receberão pontuação completa.</li>
+      </ul>
+    </div>
+
+    <h2 class="secao-titulo">Questões</h2>
+
+    <div class="questao">
+      <span class="tipo-questao tipo-objetiva">Objetiva</span>
+      <p class="enunciado">
+        1) Considere dois números naturais, cada um deles com três algarismos diferentes. O maior só tem algarismos pares e o menor só tem algarismos ímpares. Se a diferença entre eles é a maior possível, qual é essa diferença?
+        <span class="valor">(sem nota)</span>
+      </p>
+      <ul class="alternativas">
+        <li><strong>a)</strong> 997</li>
+        <li><strong>b)</strong> 777</li>
+        <li><strong>c)</strong> 507</li>
+        <li><strong>d)</strong> 531</li>
+        <li><strong>e)</strong> 729</li>
+      </ul>
+    </div>
+
+    <div class="questao">
+      <span class="tipo-questao tipo-objetiva">Objetiva</span>
+      <p class="enunciado">
+        2) Um litro de álcool custa R$ 0,75. O carro de Maria percorre 25 km com 3 litros de álcool. Quantos reais Maria gastará com o álcool necessário para percorrer 600 km?
+        <span class="valor">(sem nota)</span>
+      </p>
+      <ul class="alternativas">
+        <li><strong>a)</strong> 54</li>
+        <li><strong>b)</strong> 72</li>
+        <li><strong>c)</strong> 50</li>
+        <li><strong>d)</strong> 52</li>
+        <li><strong>e)</strong> 45</li>
+      </ul>
+    </div>
+
+    <div class="questao">
+      <span class="tipo-questao tipo-objetiva">Objetiva</span>
+      <p class="enunciado">
+        3) Um livro de cem páginas tem suas páginas numeradas de 1 a 100. Quantas folhas desse livro possuem o algarismo 5 em sua numeração?
+        <span class="valor">(sem nota)</span>
+      </p>
+      <ul class="alternativas">
+        <li><strong>a)</strong> 13</li>
+        <li><strong>b)</strong> 14</li>
+        <li><strong>c)</strong> 15</li>
+        <li><strong>d)</strong> 16</li>
+        <li><strong>e)</strong> 17</li>
+      </ul>
+    </div>
+
+    <div class="questao">
+      <span class="tipo-questao tipo-objetiva">Objetiva</span>
+      <p class="enunciado">
+        4) A prefeitura de uma certa cidade fez uma campanha que permite trocar quatro garrafas de 1 litro vazias por uma garrafa de 1 litro cheia de leite. Quantos litros de leite pode obter uma pessoa que possua 43 garrafas vazias de 1 litro fazendo várias dessas trocas?
+        <span class="valor">(sem nota)</span>
+      </p>
+      <ul class="alternativas">
+        <li><strong>a)</strong> 11</li>
+        <li><strong>b)</strong> 12</li>
+        <li><strong>c)</strong> 13</li>
+        <li><strong>d)</strong> 14</li>
+        <li><strong>e)</strong> 15</li>
+      </ul>
+    </div>
+
+    <div class="questao dissertativa">
+      <span class="tipo-questao tipo-dissertativa">Dissertativa</span>
+      <p class="enunciado">
+        5) O famoso matemático grego Pitágoras denominou os números obtidos pela soma dos primeiros números inteiros positivos de números triangulares. Por exemplo, 1, 3, 6 e 10 são números triangulares. &lt;br&gt;
+1 = 1 &lt;br&gt;
+3 = 1 + 2 &lt;br&gt;
+6 = 1 + 2 + 3 &lt;br&gt;
+10 = 1 + 2 + 3 + 4 &lt;br&gt;
+A sequência de números triangulares continua com 1 + 2 + 3 + 4 + 5 = 15, 1 + 2 + 3 + 4 + 5 + 6 = 21 etc. Quantos são os números triangulares menores do que 100?
+        <span class="valor">(sem nota)</span>
+      </p>
+      <p class="nota-dissertativa">Apresente o desenvolvimento completo no caderno.</p>
+    </div>
+
+    <div class="questao dissertativa">
+      <span class="tipo-questao tipo-dissertativa">Dissertativa</span>
+      <p class="enunciado">
+        6) Uma bibliotecária recebe 130 livros de Matemática e 195 livros de Português. Ela quer arrumá-los em estantes, colocando igual quantidade de livros em cada estante, sem misturar livros de Matemática e de Português na mesma estante. Quantos livros ela deve colocar em cada estante para que o número de estantes utilizadas seja o menor possível?
+        <span class="valor">(sem nota)</span>
+      </p>
+      <p class="nota-dissertativa">Apresente o desenvolvimento completo no caderno.</p>
+    </div>
+
+    <div class="questao dissertativa">
+      <span class="tipo-questao tipo-dissertativa">Dissertativa</span>
+      <p class="enunciado">
+        7) A sexta parte dos alunos de uma classe usam óculos. Dentre os que usam óculos, uma terça parte são meninas; além disso, quatro meninos usam óculos. Quantos são os alunos dessa classe?
+        <span class="valor">(sem nota)</span>
+      </p>
+      <p class="nota-dissertativa">Apresente o desenvolvimento completo no caderno.</p>
+    </div>
+
+    <div class="questao">
+      <span class="tipo-questao tipo-objetiva">Objetiva</span>
+      <p class="enunciado">
+        8) Com a energia fornecida por um litro de mel, uma abelha consegue voar 7 000 quilômetros. Quantas abelhas conseguiriam voar um quilômetro, cada uma, com a energia fornecida por 10 litros de mel?
+        <span class="valor">(sem nota)</span>
+      </p>
+      <ul class="alternativas">
+        <li><strong>a)</strong> 7.000</li>
+        <li><strong>b)</strong> 70.000</li>
+        <li><strong>c)</strong> 700.000</li>
+        <li><strong>d)</strong> 7.000.000</li>
+        <li><strong>e)</strong> 70.000.000</li>
+      </ul>
+    </div>
+
+    <div class="questao dissertativa">
+      <span class="tipo-questao tipo-dissertativa">Dissertativa</span>
+      <p class="enunciado">
+        9) Três candidatos concorreram à eleição de representante de uma turma de escola: João, Rosa e Marcos. João obteve 2/7 dos votos e Rosa 2/5 dos votos. Quem ganhou a eleição?
+        <span class="valor">(sem nota)</span>
+      </p>
+      <p class="nota-dissertativa">Apresente o desenvolvimento completo no caderno.</p>
+    </div>
+
+    <div class="questao">
+      <span class="tipo-questao tipo-objetiva">Objetiva</span>
+      <p class="enunciado">
+        10) Qual é o valor de \(2^6+2^6+2^6+2^6-4^4\)?
+        <span class="valor">(sem nota)</span>
+      </p>
+      <ul class="alternativas">
+        <li><strong>a)</strong> 0</li>
+        <li><strong>b)</strong> 2</li>
+        <li><strong>c)</strong> 4</li>
+        <li><strong>d)</strong> \(4^2\)</li>
+        <li><strong>e)</strong> \(4^4\)</li>
+      </ul>
+    </div>
+
+    <div class="questao">
+      <span class="tipo-questao tipo-objetiva">Objetiva</span>
+      <p class="enunciado">
+        11) Há três anos, a população de Pirajussaraí era igual à população que Tucupira tem hoje. De lá para cá, a população de Pirajussaraí não mudou, mas a população de Tucupira cresceu 50%. Hoje, a soma das populações das duas cidades é de 9 000 habitantes. Qual era a soma dessas duas populações há três anos?
+        <span class="valor">(sem nota)</span>
+      </p>
+      <ul class="alternativas">
+        <li><strong>a)</strong> 3.600</li>
+        <li><strong>b)</strong> 4.500</li>
+        <li><strong>c)</strong> 5.000</li>
+        <li><strong>d)</strong> 7.200</li>
+        <li><strong>e)</strong> 7.500</li>
+      </ul>
+    </div>
+
+    <div class="questao">
+      <span class="tipo-questao tipo-objetiva">Objetiva</span>
+      <p class="enunciado">
+        12) Qual é o maior dos números dados?
+        <span class="valor">(sem nota)</span>
+      </p>
+      <ul class="alternativas">
+        <li><strong>a)</strong> 1.000 + 0,01</li>
+        <li><strong>b)</strong> 1.000 x 0,01</li>
+        <li><strong>c)</strong> 1.000/0,01</li>
+        <li><strong>d)</strong> 0,01/1000</li>
+        <li><strong>e)</strong> 1.000 - 0,01</li>
+      </ul>
+    </div>
+
+    <div class="questao">
+      <span class="tipo-questao tipo-objetiva">Objetiva</span>
+      <p class="enunciado">
+        13) Se \(\dfrac{n}{24}\) é um número entre \(\frac{1}{6}\) e \(\frac{1}{4}\), quem é \(n\)?
+        <span class="valor">(sem nota)</span>
+      </p>
+      <ul class="alternativas">
+        <li><strong>a)</strong> 5</li>
+        <li><strong>b)</strong> 6</li>
+        <li><strong>c)</strong> 7</li>
+        <li><strong>d)</strong> 8</li>
+        <li><strong>e)</strong> 9</li>
+      </ul>
+    </div>
+
+    <div class="questao">
+      <span class="tipo-questao tipo-objetiva">Objetiva</span>
+      <p class="enunciado">
+        14) Correndo a uma velocidade de 10 km/h, João completa um certo percurso em seis minutos. Com qual velocidade, em km/h, ele pode completar o mesmo percurso em oito minutos?
+        <span class="valor">(sem nota)</span>
+      </p>
+      <ul class="alternativas">
+        <li><strong>a)</strong> 7,5</li>
+        <li><strong>b)</strong> 7,75</li>
+        <li><strong>c)</strong> 8</li>
+        <li><strong>d)</strong> 8,25</li>
+        <li><strong>e)</strong> 8,5</li>
+      </ul>
+    </div>
+
+    <div class="questao">
+      <span class="tipo-questao tipo-objetiva">Objetiva</span>
+      <p class="enunciado">
+        15) Qual é o valor da soma \(9^{20}+9^{20}+9^{20}\)?
+        <span class="valor">(sem nota)</span>
+      </p>
+      <ul class="alternativas">
+        <li><strong>a)</strong> \(9^{20}\)</li>
+        <li><strong>b)</strong> \(3^{66}\)</li>
+        <li><strong>c)</strong> \(9^{23}\)</li>
+        <li><strong>d)</strong> \(3^{41}\)</li>
+        <li><strong>e)</strong> \(3^{23}\)</li>
+      </ul>
+    </div>
+
+    <div class="questao">
+      <span class="tipo-questao tipo-objetiva">Objetiva</span>
+      <p class="enunciado">
+        16) Qual é o menor número natural \(n\) par o qual \(10^n-1\) é um múltiplo de 37?
+        <span class="valor">(sem nota)</span>
+      </p>
+      <ul class="alternativas">
+        <li><strong>a)</strong> 6</li>
+        <li><strong>b)</strong> 5</li>
+        <li><strong>c)</strong> 4</li>
+        <li><strong>d)</strong> 3</li>
+        <li><strong>e)</strong> 2</li>
+      </ul>
+    </div>
+
+    <div class="rodape">
+      <p>Boa prova! 📝</p>
+    </div>
+  </div>
+</body>
+</html>
